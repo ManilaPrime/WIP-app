@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Manila Prime Staycation - Property Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'prime-yellow': '#FFD700',
+                        'prime-gold': '#FFA500',
+                        'prime-dark': '#B8860B'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Professional White and Yellow Color Scheme - 50% White, 30% Yellow */
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFD700 0%, #F4C430 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Professional Typography */
+        .professional-title {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .professional-subtitle {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 400;
+            letter-spacing: 0.25px;
+        }
+        .calendar-day {
+            transition: all 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .calendar-day:hover {
+            background-color: #FFFACD;
+        }
+        .status-available { 
+            background-color: #ffffff;
+            border: 2px solid #e5e7eb;
+            color: #374151;
+        }
+        .status-booked { 
+            background-color: #FFD700;
+            color: #000000;
+            border: 2px solid #FFD700;
+        }
+        .status-pending { 
+            background-color: #FEF3C7;
+            color: #000000;
+            border: 2px solid #F59E0B;
+        }
+        .priority-high { border-left: 3px solid #FFD700; }
+        .priority-medium { border-left: 3px solid #FFFF00; }
+        .priority-low { border-left: 3px solid #FFFACD; }
+        .nav-active {
+            background-color: rgba(255, 215, 0, 0.2);
+            border-radius: 8px;
+        }
+        .prime-button {
+            background: #FFD700;
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .prime-button:hover {
+            background: #FFFF00;
+            color: #000000;
+        }
+        .prime-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .prime-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border-color: #FFD700;
+        }
+        .prime-input {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            width: 100%;
+            color: #000000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .prime-input:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+        }
+        
+        /* Mobile optimizations */
+        body {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            background: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .mobile-header {
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-bottom: 2px solid #FFD700;
+            height: auto;
+        }
+        
+        .content-area {
+            background: #ffffff;
+            min-height: calc(100vh - 120px);
+            padding-bottom: 90px;
+            margin-top: 0;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            background: #ffffff;
+            border-top: 2px solid #FFD700;
+            z-index: 50;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-header {
+            background: #ffffff;
+            border-bottom: 2px solid #FFD700;
+            position: sticky;
+            top: 140px;
+            z-index: 40;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quick-action-btn {
+            background: #FFD700;
+            color: #000000;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+            transition: all 0.2s ease;
+            border: 2px solid #FFFF00;
+        }
+        
+        .quick-action-btn:hover {
+            background: #FFFF00;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 255, 0, 0.4);
+        }
+
+        .menu-btn {
+            background: transparent;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: #000000;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            white-space: nowrap;
+        }
+
+        .menu-btn:hover {
+            background: #FFFACD;
+        }
+
+        .menu-btn.active {
+            background: rgba(255, 215, 0, 0.3);
+            color: #000000;
+            border-bottom: 3px solid #FFD700;
+        }
+
+        .fb-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .fb-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            border-color: #FFD700;
+        }
+
+        .fb-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: between;
+            background: #ffffff;
+        }
+
+        .fb-content {
+            padding: 16px;
+            background: #ffffff;
+        }
+
+        .fb-actions {
+            padding: 8px 16px;
+            border-top: 1px solid #FFD700;
+            display: flex;
+            gap: 8px;
+            background: #ffffff;
+        }
+
+        .fb-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .fb-btn-primary {
+            background: #FFD700;
+            color: #000000;
+        }
+
+        .fb-btn-primary:hover {
+            background: #FFFF00;
+        }
+
+        .fb-btn-secondary {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #FFD700;
+        }
+
+        .fb-btn-secondary:hover {
+            background: #FFFACD;
+        }
+
+        .fb-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFD700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000000;
+            margin-right: 12px;
+        }
+
+        .fb-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-green { background: #FFD700; }
+        .status-yellow { background: #FFFF00; }
+        .status-red { background: #FFD700; }
+
+        .fb-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 4px;
+            color: #000000;
+            border: none;
+            background: none;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .fb-nav-item:hover {
+            background: #FFFACD;
+        }
+
+        .fb-nav-item.active {
+            color: #000000;
+            background: rgba(255, 215, 0, 0.3);
+        }
+
+        .fb-nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .fb-nav-text {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .fb-search {
+            background: #ffffff;
+            border: 1px solid #FFD700;
+            border-radius: 20px;
+            padding: 8px 16px;
+            width: 100%;
+            font-size: 14px;
+            color: #000000;
+        }
+
+        .fb-search:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: #FFFF00;
+            box-shadow: 0 0 0 2px rgba(255, 255, 0, 0.2);
+        }
+
+        /* Text and background colors */
+        .text-primary { color: #000000; }
+        .text-secondary { color: #000000; }
+        .text-accent { color: #000000; }
+        
+        .bg-primary { background: #ffffff; }
+        .bg-secondary { background: #FFFACD; }
+        .bg-accent { background: #FFD700; }
+        
+        .border-primary { border-color: #FFD700; }
+        .border-secondary { border-color: #FFFF00; }
+        .border-accent { border-color: #FFD700; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen max-w-sm mx-auto">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen bg-white flex flex-col">
+        <!-- Header -->
+        <div class="flex-1 flex flex-col justify-center p-6">
+            <div class="text-center mb-8">
+                <div class="w-24 h-24 gradient-bg rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg hover-lift">
+                    <span class="text-white text-3xl font-bold professional-title">MP</span>
+                </div>
+                <h1 class="text-4xl font-bold text-black mb-3 professional-title">Manila Prime</h1>
+                <p class="text-black text-xl professional-subtitle mb-2">Management App</p>
+                <p class="text-gray-600 text-sm professional-subtitle">Professional Property Management System</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <input type="email" id="loginEmail" class="prime-input" placeholder="Email address">
+                </div>
+                
+                <div>
+                    <input type="password" id="loginPassword" class="prime-input" placeholder="Password">
+                </div>
+                
+                <button type="submit" class="prime-button w-full py-3 text-lg">
+                    Log In
+                </button>
+            </form>
+            
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">or</span>
+                    </div>
+                </div>
+                
+                <button type="button" onclick="quickLogin()" class="mt-4 w-full bg-yellow-500 text-black py-3 rounded-lg font-semibold hover:bg-yellow-400 transition-colors">
+                    Quick Demo Login
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="p-6 border-t border-yellow-400 bg-yellow-100">
+            <div class="text-center text-sm text-black">
+                <p class="font-semibold mb-2">Demo Credentials:</p>
+                <p>📧 primestaycation24@gmail.com</p>
+                <p>🔑 Prime2025</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <!-- Main Header Section -->
+            <div class="px-4 py-3 bg-yellow-400">
+                <div class="flex items-center justify-between">
+                    <!-- Logo and Title -->
+                    <div class="flex items-center space-x-3 flex-1 min-w-0">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center shadow-sm flex-shrink-0">
+                            <span class="text-yellow-600 text-sm font-bold professional-title">MP</span>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-lg font-bold text-black professional-title truncate">Manila Prime</h1>
+                            <p class="text-xs text-black professional-subtitle">Management App</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Notification and Settings -->
+                    <div class="flex items-center space-x-2 flex-shrink-0">
+                        <button onclick="showNotifications()" class="w-9 h-9 bg-white rounded-full flex items-center justify-center relative border border-gray-300 hover:border-yellow-600 transition-colors">
+                            <span class="text-gray-600 text-sm">🔔</span>
+                            <span id="notificationBadge" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center font-bold"></span>
+                        </button>
+                        <button onclick="logout()" class="w-9 h-9 bg-white rounded-full flex items-center justify-center border border-gray-300 hover:border-yellow-600 transition-colors">
+                            <span class="text-gray-600 text-sm">⚙️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Display -->
+            <div class="px-4 py-2 bg-yellow-300 border-t border-yellow-500">
+                <div class="text-center">
+                    <p id="currentDate" class="text-xs font-medium text-black professional-subtitle"></p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="section">
+                <div class="p-4">
+                    <!-- Calendar (Dashboard Only) -->
+                    <div class="mb-6">
+                        <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                            <div class="px-4 py-3 bg-yellow-400">
+                                <div class="flex items-center justify-between">
+                                    <button onclick="previousMonth()" class="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 shadow-sm">
+                                        <span class="text-base text-black font-bold">‹</span>
+                                    </button>
+                                    <h4 id="currentMonth" class="text-base font-bold text-black professional-title"></h4>
+                                    <button onclick="nextMonth()" class="w-8 h-8 bg-white rounded-full flex items-center justify-center hover:bg-gray-100 shadow-sm">
+                                        <span class="text-base text-black font-bold">›</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4">
+                                <!-- Days of week header -->
+                                <div class="grid grid-cols-7 gap-1 mb-3">
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Sun</div>
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Mon</div>
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Tue</div>
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Wed</div>
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Thu</div>
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Fri</div>
+                                    <div class="text-center text-xs font-bold text-gray-600 py-1">Sat</div>
+                                </div>
+                                
+                                <!-- Calendar grid -->
+                                <div id="calendarGrid" class="grid grid-cols-7 gap-1 mb-4"></div>
+                                
+                                <!-- Legend -->
+                                <div class="flex items-center justify-center space-x-4 text-xs pt-3 border-t border-gray-200">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="w-3 h-3 bg-white border-2 border-gray-300 rounded"></div>
+                                        <span class="text-gray-600">Available</span>
+                                    </div>
+                                    <div class="flex items-center space-x-1">
+                                        <div class="w-3 h-3 bg-yellow-400 rounded"></div>
+                                        <span class="text-gray-600">Booked</span>
+                                    </div>
+                                    <div class="flex items-center space-x-1">
+                                        <div class="w-3 h-3 bg-yellow-200 rounded"></div>
+                                        <span class="text-gray-600">Pending</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Overview -->
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="fb-card">
+                            <div class="fb-content">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm font-medium">Active Bookings</p>
+                                        <p class="text-2xl font-bold text-gray-900" id="activeBookings">2</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 text-xl">📅</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="fb-card">
+                            <div class="fb-content">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm font-medium">Monthly Revenue</p>
+                                        <p class="text-xl font-bold text-green-600" id="monthlyRevenue">₱45,000</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-green-600 text-xl">💰</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="fb-card">
+                            <div class="fb-content">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm font-medium">Total Units</p>
+                                        <p class="text-2xl font-bold text-gray-900" id="totalUnits">3</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-yellow-600 text-xl">🏠</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="fb-card">
+                            <div class="fb-content">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500 text-sm font-medium">Net Profit</p>
+                                        <p class="text-xl font-bold text-prime-gold" id="netProfit">₱32,500</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                                        <span class="text-yellow-600 text-xl">📈</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+                    <!-- Recent Activity -->
+                    <div class="fb-card">
+                        <div class="fb-header">
+                            <h3 class="text-lg font-bold text-gray-900">Recent Activity</h3>
+                        </div>
+                        <div class="fb-content">
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="fb-avatar w-10 h-10">
+                                        <span class="text-green-600">💰</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-900">Payment received</p>
+                                        <p class="text-xs text-gray-500">Anna Rodriguez - ₱7,500</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">2h</span>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <div class="fb-avatar w-10 h-10">
+                                        <span class="text-blue-600">📅</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-gray-900">New booking</p>
+                                        <p class="text-xs text-gray-500">Michael Chen - Unit 1586 C2</p>
+                                    </div>
+                                    <span class="text-xs text-gray-400">5h</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- Bookings Section -->
+            <div id="bookingsSection" class="section hidden">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Bookings</h2>
+                            <p class="text-sm text-gray-500">Manage all reservations</p>
+                        </div>
+                        <button onclick="showAddBookingModal()" class="prime-button px-4 py-2 text-sm">
+                            + Add
+                        </button>
+                    </div>
+
+                    <div id="bookingsList" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Units Section -->
+            <div id="unitsSection" class="section hidden">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Units</h2>
+                            <p class="text-sm text-gray-500">Manage rental properties</p>
+                        </div>
+                        <button onclick="showAddUnitModal()" class="prime-button px-4 py-2 text-sm">
+                            + Add
+                        </button>
+                    </div>
+
+                    <div id="unitsList" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="section hidden">
+                <div class="p-4">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold text-gray-900">Reports</h2>
+                        <p class="text-sm text-gray-500">Financial performance overview</p>
+                    </div>
+
+                    <div class="prime-card p-4 mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Monthly Overview</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-green-600">₱45,000</p>
+                                <p class="text-sm text-gray-600">Total Revenue</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-red-600">₱12,500</p>
+                                <p class="text-sm text-gray-600">Total Expenses</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-prime-gold">₱32,500</p>
+                                <p class="text-sm text-gray-600">Net Profit</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-blue-600">72%</p>
+                                <p class="text-sm text-gray-600">Profit Margin</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profitBreakdown" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Reminders Section -->
+            <div id="remindersSection" class="section hidden">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Reminders</h2>
+                            <p class="text-sm text-gray-500">Task management system</p>
+                        </div>
+                        <button onclick="showAddReminderModal()" class="prime-button px-4 py-2 text-sm">
+                            + Add
+                        </button>
+                    </div>
+
+                    <div class="flex space-x-2 mb-4 overflow-x-auto">
+                        <button onclick="filterReminders('all')" class="filter-btn px-4 py-2 rounded-lg bg-prime-yellow text-white font-semibold whitespace-nowrap">All</button>
+                        <button onclick="filterReminders('pending')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold whitespace-nowrap">Pending</button>
+                        <button onclick="filterReminders('overdue')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold whitespace-nowrap">Overdue</button>
+                        <button onclick="filterReminders('today')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold whitespace-nowrap">Today</button>
+                        <button onclick="filterReminders('completed')" class="filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 font-semibold whitespace-nowrap">Completed</button>
+                    </div>
+
+                    <div id="remindersList" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Investor Section -->
+            <div id="investorSection" class="section hidden">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Investor Dashboard</h2>
+                            <p class="text-sm text-gray-500">Financial performance & returns</p>
+                        </div>
+                        <button onclick="showAddInvestorModal()" class="prime-button px-4 py-2 text-sm">
+                            + Add
+                        </button>
+                    </div>
+
+                    <!-- Monthly Report Summary -->
+                    <div class="prime-card p-4 mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-900">Monthly Report</h3>
+                            <select id="monthlyReportFilter" onchange="updateMonthlyReport()" class="prime-input text-sm px-3 py-2 w-auto">
+                                <option value="2024-12">December 2024</option>
+                                <option value="2024-11">November 2024</option>
+                                <option value="2024-10">October 2024</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="text-center p-3 bg-green-50 rounded-lg">
+                                <p class="text-2xl font-bold text-green-600" id="monthlyRevenue">₱45,000</p>
+                                <p class="text-sm text-gray-600">Total Revenue</p>
+                            </div>
+                            <div class="text-center p-3 bg-red-50 rounded-lg">
+                                <p class="text-2xl font-bold text-red-600" id="monthlyExpenses">₱12,500</p>
+                                <p class="text-sm text-gray-600">Total Expenses</p>
+                            </div>
+                            <div class="text-center p-3 bg-blue-50 rounded-lg">
+                                <p class="text-2xl font-bold text-blue-600" id="monthlyProfit">₱32,500</p>
+                                <p class="text-sm text-gray-600">Net Profit</p>
+                            </div>
+                            <div class="text-center p-3 bg-yellow-50 rounded-lg">
+                                <p class="text-2xl font-bold text-yellow-600" id="totalProfitShared">₱26,000</p>
+                                <p class="text-sm text-gray-600">Profit to Share</p>
+                            </div>
+                        </div>
+                        
+                        <button onclick="generateMonthlyReport()" class="w-full prime-button py-2 text-sm font-semibold">
+                            📊 Generate Full Report
+                        </button>
+                    </div>
+
+                    <div id="investorsList" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Agent Section -->
+            <div id="agentSection" class="section hidden">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Agent Management</h2>
+                            <p class="text-sm text-gray-500">Partner agents & commissions</p>
+                        </div>
+                        <button onclick="showAddAgentModal()" class="prime-button px-4 py-2 text-sm">
+                            + Add
+                        </button>
+                    </div>
+
+                    <div id="agentsList" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Expenses Section -->
+            <div id="expensesSection" class="section hidden">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-gray-900">Expenses</h2>
+                            <p class="text-sm text-gray-500">Track all property expenses</p>
+                        </div>
+                        <button onclick="showAddExpenseModal()" class="prime-button px-4 py-2 text-sm">
+                            + Add
+                        </button>
+                    </div>
+
+                    <div id="expensesList" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="flex items-center justify-around py-2">
+                <button onclick="showSection('dashboard')" class="fb-nav-item" id="nav-dashboard">
+                    <div class="fb-nav-icon">🏠</div>
+                    <div class="fb-nav-text">Home</div>
+                </button>
+                <button onclick="showSection('bookings')" class="fb-nav-item" id="nav-bookings">
+                    <div class="fb-nav-icon">📅</div>
+                    <div class="fb-nav-text">Bookings</div>
+                </button>
+                <button onclick="showQuickActions()" class="quick-action-btn">
+                    <span class="text-2xl font-bold">+</span>
+                </button>
+                <button onclick="showSection('reminders')" class="fb-nav-item" id="nav-reminders">
+                    <div class="fb-nav-icon">⏰</div>
+                    <div class="fb-nav-text">Tasks</div>
+                </button>
+                <button onclick="showMoreMenu()" class="fb-nav-item" id="nav-more">
+                    <div class="fb-nav-icon">⋯</div>
+                    <div class="fb-nav-text">More</div>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Add Booking Modal -->
+    <div id="addBookingModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Add New Booking</h3>
+                <button onclick="closeModal('addBookingModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <form id="bookingForm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input type="text" id="guestFirstName" class="prime-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input type="text" id="guestLastName" class="prime-input" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" id="guestPhone" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="guestEmail" class="prime-input">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Unit</label>
+                    <select id="bookingUnit" class="prime-input" required>
+                        <option value="">Select Unit</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Check-in Date</label>
+                        <input type="date" id="checkinDate" class="prime-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Check-out Date</label>
+                        <input type="date" id="checkoutDate" class="prime-input" required>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Adults</label>
+                        <input type="number" id="adults" min="1" value="2" class="prime-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Children</label>
+                        <input type="number" id="children" min="0" value="0" class="prime-input">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nightly Rate</label>
+                        <input type="number" id="nightlyRate" class="prime-input" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Total Amount</label>
+                        <input type="number" id="totalAmount" class="prime-input" readonly>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Status</label>
+                    <select id="paymentStatus" class="prime-input">
+                        <option value="pending">Pending</option>
+                        <option value="partial">Partial</option>
+                        <option value="paid">Paid</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Special Requests</label>
+                    <textarea id="specialRequests" rows="3" class="prime-input" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeModal('addBookingModal')" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                        Add Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Unit Modal -->
+    <div id="addUnitModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Add New Unit</h3>
+                <button onclick="closeModal('addUnitModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <form id="unitForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Unit Name</label>
+                    <input type="text" id="unitName" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Unit Type</label>
+                    <select id="unitType" class="prime-input" required>
+                        <option value="">Select Type</option>
+                        <option value="Studio">Studio</option>
+                        <option value="1BR">1 Bedroom</option>
+                        <option value="2BR">2 Bedroom</option>
+                        <option value="3BR">3 Bedroom</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nightly Rate (₱)</label>
+                    <input type="number" id="unitRate" min="0" step="100" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Maximum Occupancy</label>
+                    <input type="number" id="maxOccupancy" min="1" value="4" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea id="unitDescription" rows="3" class="prime-input" placeholder="Unit features and amenities..."></textarea>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeModal('addUnitModal')" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                        Add Unit
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Actions Modal -->
+    <div id="quickActionsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Quick Actions</h3>
+                <button onclick="closeModal('quickActionsModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="closeModal('quickActionsModal'); showAddBookingModal();" class="flex flex-col items-center p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                    <span class="text-3xl mb-2">📅</span>
+                    <span class="font-semibold text-blue-800">Add Booking</span>
+                </button>
+                
+                <button onclick="closeModal('quickActionsModal'); showAddUnitModal();" class="flex flex-col items-center p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors">
+                    <span class="text-3xl mb-2">🏢</span>
+                    <span class="font-semibold text-green-800">Add Unit</span>
+                </button>
+                
+                <button onclick="closeModal('quickActionsModal'); showAddReminderModal();" class="flex flex-col items-center p-4 bg-yellow-50 rounded-lg hover:bg-yellow-100 transition-colors">
+                    <span class="text-3xl mb-2">⏰</span>
+                    <span class="font-semibold text-yellow-800">Add Reminder</span>
+                </button>
+                
+                <button onclick="closeModal('quickActionsModal'); showAddExpenseModal();" class="flex flex-col items-center p-4 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                    <span class="text-3xl mb-2">💸</span>
+                    <span class="font-semibold text-red-800">Add Expense</span>
+                </button>
+                
+                <button onclick="closeModal('quickActionsModal'); showAddInvestorModal();" class="flex flex-col items-center p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
+                    <span class="text-3xl mb-2">💰</span>
+                    <span class="font-semibold text-purple-800">Add Investor</span>
+                </button>
+                
+                <button onclick="closeModal('quickActionsModal'); showAddAgentModal();" class="flex flex-col items-center p-4 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors">
+                    <span class="text-3xl mb-2">🤝</span>
+                    <span class="font-semibold text-indigo-800">Add Agent</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- More Menu Modal -->
+    <div id="moreMenuModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">More Options</h3>
+                <button onclick="closeModal('moreMenuModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <div class="space-y-3">
+                <button onclick="closeModal('moreMenuModal'); showSection('units');" class="w-full flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <span class="text-2xl">🏢</span>
+                    <span class="font-semibold text-gray-800">Units</span>
+                </button>
+                
+                <button onclick="closeModal('moreMenuModal'); showSection('reports');" class="w-full flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <span class="text-2xl">📊</span>
+                    <span class="font-semibold text-gray-800">Reports</span>
+                </button>
+                
+                <button onclick="closeModal('moreMenuModal'); showSection('investor');" class="w-full flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <span class="text-2xl">💰</span>
+                    <span class="font-semibold text-gray-800">Investor Dashboard</span>
+                </button>
+                
+                <button onclick="closeModal('moreMenuModal'); showSection('agent');" class="w-full flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <span class="text-2xl">🤝</span>
+                    <span class="font-semibold text-gray-800">Agent Management</span>
+                </button>
+                
+                <button onclick="closeModal('moreMenuModal'); showSection('expenses');" class="w-full flex items-center space-x-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                    <span class="text-2xl">💸</span>
+                    <span class="font-semibold text-gray-800">Expenses</span>
+                </button>
+                
+                <div class="border-t border-gray-200 pt-3 mt-3">
+                    <button onclick="closeModal('moreMenuModal'); logout();" class="w-full flex items-center space-x-3 p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                        <span class="text-2xl">🚪</span>
+                        <span class="font-semibold text-red-800">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Investor Modal -->
+    <div id="addInvestorModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Add New Investor</h3>
+                <button onclick="closeModal('addInvestorModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <form id="investorForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="investorName" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="investorEmail" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" id="investorPhone" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Investment Amount (₱)</label>
+                    <input type="number" id="investorAmount" min="0" step="1000" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Share Percentage (%)</label>
+                    <input type="number" id="investorShare" min="0" max="100" step="0.1" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Join Date</label>
+                    <input type="date" id="investorJoinDate" class="prime-input" required>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeModal('addInvestorModal')" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                        Add Investor
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pay Profit Modal -->
+    <div id="payProfitModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Record Profit Payment</h3>
+                <button onclick="closeModal('payProfitModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <form id="profitPaymentForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Investor</label>
+                    <select id="paymentInvestorId" class="prime-input" required>
+                        <option value="">Select Investor</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Month</label>
+                    <input type="month" id="paymentMonth" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Profit Amount (₱)</label>
+                    <input type="number" id="profitAmount" min="0" step="0.01" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Date</label>
+                    <input type="date" id="paymentDate" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                    <select id="paymentMethod" class="prime-input" required>
+                        <option value="">Select Method</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="gcash">GCash</option>
+                        <option value="cash">Cash</option>
+                        <option value="check">Check</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                    <textarea id="paymentNotes" rows="3" class="prime-input" placeholder="Additional notes..."></textarea>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeModal('payProfitModal')" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                        Record Payment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Notifications</h3>
+                <button onclick="closeModal('notificationsModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <div id="notificationsList" class="space-y-3"></div>
+            
+            <div class="mt-6 flex space-x-3">
+                <button onclick="markAllNotificationsRead()" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                    Mark All Read
+                </button>
+                <button onclick="closeModal('notificationsModal')" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Report Modal -->
+    <div id="monthlyReportModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-lg max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Monthly Investor Report</h3>
+                <button onclick="closeModal('monthlyReportModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <div id="monthlyReportContent"></div>
+            
+            <div class="flex space-x-3 mt-6">
+                <button onclick="closeModal('monthlyReportModal')" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                    Close
+                </button>
+                <button onclick="downloadReport()" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                    📄 Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Receipt Modal -->
+    <div id="bookingReceiptModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md max-h-screen overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Booking Receipt</h3>
+                <button onclick="closeModal('bookingReceiptModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <div id="receiptContent" class="space-y-4"></div>
+            
+            <div class="mt-6 flex space-x-3">
+                <button onclick="printReceipt()" class="flex-1 bg-blue-500 text-white py-3 rounded-lg font-semibold">
+                    🖨️ Print
+                </button>
+                <button onclick="closeModal('bookingReceiptModal')" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Reminder Modal -->
+    <div id="addReminderModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Add New Reminder</h3>
+                <button onclick="closeModal('addReminderModal')" class="text-gray-500 hover:text-gray-700">
+                    <span class="text-2xl">×</span>
+                </button>
+            </div>
+            
+            <form id="reminderForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Title</label>
+                    <input type="text" id="reminderTitle" class="prime-input" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea id="reminderDescription" rows="3" class="prime-input" placeholder="Additional details..."></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                    <select id="reminderCategory" class="prime-input" required>
+                        <option value="">Select Category</option>
+                        <option value="payment">Payment</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="cleaning">Cleaning</option>
+                        <option value="booking">Booking</option>
+                        <option value="inspection">Inspection</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+                    <select id="reminderPriority" class="prime-input" required>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Due Date</label>
+                        <input type="date" id="reminderDate" class="prime-input" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Due Time</label>
+                        <input type="time" id="reminderTime" class="prime-input">
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button type="button" onclick="closeModal('addReminderModal')" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 prime-button py-3 rounded-lg font-semibold">
+                        Add Reminder
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let currentUser = null;
+        let currentSection = 'dashboard';
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let currentReminderFilter = 'all';
+
+        // Sample Data
+        let units = [
+            { id: 1, name: '1839 C2', type: '2BR', rate: 2500, maxOccupancy: 6, status: 'available', description: 'Spacious 2-bedroom condo with city view' },
+            { id: 2, name: '1586 C2', type: '2BR', rate: 2300, maxOccupancy: 6, status: 'available', description: 'Modern 2-bedroom unit with balcony' },
+            { id: 3, name: '1585 C2', type: '2BR', rate: 2400, maxOccupancy: 6, status: 'available', description: 'Fully furnished 2-bedroom condo' }
+        ];
+
+        let bookings = [
+            {
+                id: 1,
+                guestFirstName: 'Anna',
+                guestLastName: 'Rodriguez',
+                guestPhone: '+63 919 555 0123',
+                guestEmail: 'anna.rodriguez@email.com',
+                unitId: 1,
+                checkinDate: '2024-12-20',
+                checkoutDate: '2024-12-23',
+                adults: 2,
+                children: 1,
+                nightlyRate: 2500,
+                totalAmount: 7500,
+                paymentStatus: 'paid',
+                specialRequests: 'Late check-in requested',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2,
+                guestFirstName: 'Michael',
+                guestLastName: 'Chen',
+                guestPhone: '+63 920 555 0456',
+                guestEmail: 'michael.chen@email.com',
+                unitId: 2,
+                checkinDate: '2024-12-25',
+                checkoutDate: '2024-12-28',
+                adults: 4,
+                children: 0,
+                nightlyRate: 2300,
+                totalAmount: 6900,
+                paymentStatus: 'partial',
+                specialRequests: 'Extra towels needed',
+                createdAt: new Date().toISOString()
+            }
+        ];
+
+        let reminders = [
+            {
+                id: 1,
+                title: 'Collect payment from Michael Chen',
+                description: 'Remaining balance for booking #2',
+                category: 'payment',
+                priority: 'high',
+                dueDate: '2024-12-20',
+                dueTime: '14:00',
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2,
+                title: 'Schedule AC maintenance',
+                description: 'Quarterly maintenance check for all units',
+                category: 'maintenance',
+                priority: 'medium',
+                dueDate: '2024-12-25',
+                dueTime: '10:00',
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 3,
+                title: 'Monthly Rent Collection - Unit 1839 C2',
+                description: 'Collect monthly rent payment for December',
+                category: 'payment',
+                priority: 'high',
+                dueDate: '2024-12-31',
+                dueTime: '23:59',
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 4,
+                title: 'Monthly Rent Collection - Unit 1586 C2',
+                description: 'Collect monthly rent payment for December',
+                category: 'payment',
+                priority: 'high',
+                dueDate: '2024-12-31',
+                dueTime: '23:59',
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 5,
+                title: 'Monthly Rent Collection - Unit 1585 C2',
+                description: 'Collect monthly rent payment for December',
+                category: 'payment',
+                priority: 'high',
+                dueDate: '2024-12-31',
+                dueTime: '23:59',
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            }
+        ];
+
+        let investors = [
+            {
+                id: 1,
+                name: 'John Smith',
+                email: 'john.smith@email.com',
+                phone: '+63 917 555 0001',
+                investmentAmount: 500000,
+                sharePercentage: 40,
+                joinDate: '2024-01-15',
+                status: 'active'
+            },
+            {
+                id: 2,
+                name: 'Maria Santos',
+                email: 'maria.santos@email.com',
+                phone: '+63 918 555 0002',
+                investmentAmount: 300000,
+                sharePercentage: 25,
+                joinDate: '2024-02-20',
+                status: 'active'
+            }
+        ];
+
+        let agents = [
+            {
+                id: 1,
+                name: 'Carlos Rodriguez',
+                email: 'carlos.rodriguez@email.com',
+                phone: '+63 919 555 0003',
+                commissionRate: 10,
+                totalBookings: 15,
+                totalCommissions: 22500,
+                joinDate: '2024-03-01',
+                status: 'active'
+            },
+            {
+                id: 2,
+                name: 'Lisa Wong',
+                email: 'lisa.wong@email.com',
+                phone: '+63 920 555 0004',
+                commissionRate: 8,
+                totalBookings: 8,
+                totalCommissions: 12000,
+                joinDate: '2024-04-15',
+                status: 'active'
+            }
+        ];
+
+        let expenses = [
+            {
+                id: 1,
+                title: 'Electricity Bill - December',
+                category: 'utilities',
+                amount: 3500,
+                date: '2024-12-15',
+                unitId: 1,
+                description: 'Monthly electricity bill for Unit 1839 C2',
+                status: 'paid'
+            },
+            {
+                id: 2,
+                title: 'Cleaning Supplies',
+                category: 'maintenance',
+                amount: 1200,
+                date: '2024-12-10',
+                unitId: null,
+                description: 'Cleaning supplies for all units',
+                status: 'paid'
+            }
+        ];
+
+        let profitPayments = [
+            {
+                id: 1,
+                investorId: 1,
+                month: '2024-11',
+                amount: 13000,
+                paymentDate: '2024-12-05',
+                paymentMethod: 'bank_transfer',
+                notes: 'November profit share payment',
+                status: 'paid'
+            },
+            {
+                id: 2,
+                investorId: 2,
+                month: '2024-11',
+                amount: 8125,
+                paymentDate: '2024-12-05',
+                paymentMethod: 'gcash',
+                notes: 'November profit share payment',
+                status: 'paid'
+            }
+        ];
+
+        // Authentication Functions
+        function quickLogin() {
+            document.getElementById('loginEmail').value = 'primestaycation24@gmail.com';
+            document.getElementById('loginPassword').value = 'Prime2025';
+            login();
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (email === 'primestaycation24@gmail.com' && password === 'Prime2025') {
+                currentUser = { email: email, name: 'Manila Prime Admin' };
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                showSection('dashboard');
+                initializeApp();
+            } else {
+                alert('Invalid credentials. Please use the demo credentials provided.');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Login form event listener
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                login();
+            });
+
+            // Booking form event listeners
+            document.getElementById('bookingUnit').addEventListener('change', calculateBookingTotal);
+            document.getElementById('checkinDate').addEventListener('change', calculateBookingTotal);
+            document.getElementById('checkoutDate').addEventListener('change', calculateBookingTotal);
+
+            // Form submissions
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addBooking();
+            });
+
+            document.getElementById('unitForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addUnit();
+            });
+
+            document.getElementById('reminderForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addReminder();
+            });
+
+            // Investor form event listeners
+            document.getElementById('investorForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                addInvestor();
+            });
+
+            document.getElementById('profitPaymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                recordProfitPayment();
+            });
+        });
+
+        // Initialize App
+        function initializeApp() {
+            showSection('dashboard');
+            updateCurrentDate();
+            updateDashboardStats();
+            renderCalendar();
+            renderBookings();
+            renderUnits();
+            renderReminders();
+            renderInvestors();
+            renderAgents();
+            renderExpenses();
+            populateDropdowns();
+            populateInvestorDropdowns();
+            updateNotificationBadge();
+        }
+
+        // Navigation Functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + 'Section').classList.remove('hidden')
+            
+            // Update bottom navigation active states
+            document.querySelectorAll('.fb-nav-item').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Highlight active nav button based on section
+            const navMapping = {
+                'dashboard': 'nav-dashboard',
+                'bookings': 'nav-bookings', 
+                'reminders': 'nav-reminders'
+            };
+            
+            if (navMapping[sectionName]) {
+                const activeNavBtn = document.getElementById(navMapping[sectionName]);
+                if (activeNavBtn) {
+                    activeNavBtn.classList.add('active');
+                }
+            }
+            
+            currentSection = sectionName;
+        }
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Dashboard Functions
+        function updateDashboardStats() {
+            document.getElementById('totalUnits').textContent = units.length;
+            
+            const activeBookingsCount = bookings.filter(booking => {
+                const checkin = new Date(booking.checkinDate);
+                const checkout = new Date(booking.checkoutDate);
+                const today = new Date();
+                return checkin <= today && checkout >= today;
+            }).length;
+            document.getElementById('activeBookings').textContent = activeBookingsCount;
+            
+            const monthlyRevenue = bookings.reduce((total, booking) => total + booking.totalAmount, 0);
+            document.getElementById('monthlyRevenue').textContent = `₱${monthlyRevenue.toLocaleString()}`;
+            
+            const netProfit = monthlyRevenue - 12500; // Sample expenses
+            document.getElementById('netProfit').textContent = `₱${netProfit.toLocaleString()}`;
+        }
+
+        function renderCalendar() {
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            document.getElementById('currentMonth').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            const calendarGrid = document.getElementById('calendarGrid');
+            calendarGrid.innerHTML = '';
+            
+            // Empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'p-2';
+                calendarGrid.appendChild(emptyCell);
+            }
+            
+            // Days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayCell = document.createElement('div');
+                dayCell.className = 'calendar-day w-8 h-8 flex items-center justify-center text-sm font-semibold rounded-lg status-available cursor-pointer transition-all duration-200';
+                dayCell.textContent = day;
+                
+                // Check if this day has any bookings
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayBookings = bookings.filter(booking => {
+                    const checkin = new Date(booking.checkinDate);
+                    const checkout = new Date(booking.checkoutDate);
+                    const currentDate = new Date(dateStr);
+                    return checkin <= currentDate && checkout > currentDate;
+                });
+                
+                if (dayBookings.length > 0) {
+                    const booking = dayBookings[0];
+                    if (booking.paymentStatus === 'paid') {
+                        dayCell.className = dayCell.className.replace('status-available', 'status-booked');
+                    } else {
+                        dayCell.className = dayCell.className.replace('status-available', 'status-pending');
+                    }
+                }
+                
+                // Highlight today
+                const today = new Date();
+                if (currentYear === today.getFullYear() && 
+                    currentMonth === today.getMonth() && 
+                    day === today.getDate()) {
+                    dayCell.style.boxShadow = '0 0 0 2px #3B82F6';
+                }
+                
+                // Add click event for date selection
+                dayCell.addEventListener('click', function() {
+                    const selectedDate = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    selectDate(selectedDate);
+                });
+                
+                calendarGrid.appendChild(dayCell);
+            }
+        }
+
+        function selectDate(dateStr) {
+            // Show bookings for selected date or allow quick booking
+            const dayBookings = bookings.filter(booking => {
+                const checkin = new Date(booking.checkinDate);
+                const checkout = new Date(booking.checkoutDate);
+                const selectedDate = new Date(dateStr);
+                return checkin <= selectedDate && checkout > selectedDate;
+            });
+            
+            if (dayBookings.length > 0) {
+                alert(`Bookings on ${formatDate(dateStr)}:\n${dayBookings.map(b => `${b.guestFirstName} ${b.guestLastName} - ${units.find(u => u.id === b.unitId)?.name}`).join('\n')}`);
+            } else {
+                if (confirm(`No bookings on ${formatDate(dateStr)}. Would you like to add a booking?`)) {
+                    showAddBookingModal();
+                    document.getElementById('checkinDate').value = dateStr;
+                }
+            }
+        }
+
+        function previousMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        }
+
+        // Notification Functions
+        function updateNotificationBadge() {
+            const today = new Date();
+            const urgentReminders = reminders.filter(reminder => {
+                if (reminder.status === 'completed') return false;
+                const dueDate = new Date(reminder.dueDate);
+                const diffTime = dueDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays <= 2;
+            });
+            
+            const overduePayments = bookings.filter(booking => {
+                return booking.paymentStatus === 'pending' || booking.paymentStatus === 'partial';
+            });
+            
+            const totalNotifications = urgentReminders.length + overduePayments.length;
+            const badge = document.getElementById('notificationBadge');
+            
+            if (totalNotifications > 0) {
+                badge.textContent = totalNotifications > 9 ? '9+' : totalNotifications;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function showNotifications() {
+            const today = new Date();
+            const urgentReminders = reminders.filter(reminder => {
+                if (reminder.status === 'completed') return false;
+                const dueDate = new Date(reminder.dueDate);
+                const diffTime = dueDate - today;
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                return diffDays <= 2;
+            });
+            
+            const overduePayments = bookings.filter(booking => {
+                return booking.paymentStatus === 'pending' || booking.paymentStatus === 'partial';
+            });
+            
+            let notificationsHtml = '';
+            
+            // Add urgent reminders
+            urgentReminders.forEach(reminder => {
+                const isOverdue = new Date(reminder.dueDate) < today;
+                notificationsHtml += `
+                    <div class="p-3 border border-red-200 rounded-lg bg-red-50">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="font-semibold text-red-800">${reminder.title}</p>
+                                <p class="text-sm text-red-600">Due: ${formatDate(reminder.dueDate)}</p>
+                                <span class="text-xs px-2 py-1 bg-red-200 text-red-800 rounded-full">
+                                    ${isOverdue ? 'OVERDUE' : 'URGENT'}
+                                </span>
+                            </div>
+                            <button onclick="markReminderComplete(${reminder.id}); updateNotificationBadge(); renderNotifications();" class="text-red-600 hover:text-red-800">
+                                <span class="text-lg">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Add payment notifications
+            overduePayments.forEach(booking => {
+                const unit = units.find(u => u.id === booking.unitId);
+                notificationsHtml += `
+                    <div class="p-3 border border-yellow-200 rounded-lg bg-yellow-50">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="font-semibold text-yellow-800">Payment ${booking.paymentStatus}</p>
+                                <p class="text-sm text-yellow-600">${booking.guestFirstName} ${booking.guestLastName} - ${unit?.name}</p>
+                                <p class="text-sm text-yellow-600">Amount: ₱${booking.totalAmount.toLocaleString()}</p>
+                            </div>
+                            <button onclick="editBooking(${booking.id}); closeModal('notificationsModal');" class="text-yellow-600 hover:text-yellow-800">
+                                <span class="text-lg">→</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (notificationsHtml === '') {
+                notificationsHtml = '<p class="text-gray-500 text-center py-8">No notifications</p>';
+            }
+            
+            document.getElementById('notificationsList').innerHTML = notificationsHtml;
+            document.getElementById('notificationsModal').classList.remove('hidden');
+        }
+
+        function markAllNotificationsRead() {
+            // Mark all pending reminders as completed
+            reminders.forEach(reminder => {
+                if (reminder.status === 'pending') {
+                    const dueDate = new Date(reminder.dueDate);
+                    const today = new Date();
+                    const diffTime = dueDate - today;
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    if (diffDays <= 2) {
+                        reminder.status = 'completed';
+                    }
+                }
+            });
+            
+            updateNotificationBadge();
+            renderReminders();
+            closeModal('notificationsModal');
+        }
+
+        function renderNotifications() {
+            showNotifications();
+        }
+
+        // Receipt Functions
+        function showBookingReceipt(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            const unit = units.find(u => u.id === booking.unitId);
+            
+            const checkinDate = new Date(booking.checkinDate);
+            const checkoutDate = new Date(booking.checkoutDate);
+            const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+            
+            const receiptHtml = `
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-white text-xl font-bold">MP</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-gray-800">Manila Prime Staycation</h4>
+                    <p class="text-sm text-gray-600">Booking Receipt</p>
+                </div>
+                
+                <div class="border-t border-b border-gray-200 py-4 mb-4">
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-gray-600">Booking ID:</p>
+                            <p class="font-semibold">#${booking.id.toString().padStart(4, '0')}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600">Date Issued:</p>
+                            <p class="font-semibold">${formatDate(booking.createdAt.split('T')[0])}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="font-semibold text-gray-800 mb-2">Guest Information</h5>
+                    <div class="text-sm space-y-1">
+                        <p><strong>Name:</strong> ${booking.guestFirstName} ${booking.guestLastName}</p>
+                        <p><strong>Phone:</strong> ${booking.guestPhone}</p>
+                        <p><strong>Email:</strong> ${booking.guestEmail}</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="font-semibold text-gray-800 mb-2">Booking Details</h5>
+                    <div class="text-sm space-y-1">
+                        <p><strong>Unit:</strong> ${unit?.name} (${unit?.type})</p>
+                        <p><strong>Check-in:</strong> ${formatDate(booking.checkinDate)}</p>
+                        <p><strong>Check-out:</strong> ${formatDate(booking.checkoutDate)}</p>
+                        <p><strong>Nights:</strong> ${nights}</p>
+                        <p><strong>Guests:</strong> ${booking.adults} Adults, ${booking.children} Children</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4 bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                    <h5 class="font-semibold text-gray-800 mb-2">📶 WiFi Access</h5>
+                    <div class="text-sm space-y-1">
+                        <p><strong>Network:</strong> Manila Prime WiFi</p>
+                        <p><strong>Password:</strong> <span class="font-mono bg-white px-2 py-1 rounded border">Prime${unit?.name?.replace(/\s+/g, '')}</span></p>
+                        <p class="text-xs text-gray-600 mt-2">Please connect to our complimentary WiFi during your stay</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="font-semibold text-gray-800 mb-2">Payment Summary</h5>
+                    <div class="bg-gray-50 p-3 rounded-lg text-sm">
+                        <div class="flex justify-between mb-1">
+                            <span>Rate per night:</span>
+                            <span>₱${booking.nightlyRate.toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between mb-1">
+                            <span>Number of nights:</span>
+                            <span>${nights}</span>
+                        </div>
+                        <div class="border-t pt-2 mt-2">
+                            <div class="flex justify-between font-semibold">
+                                <span>Total Amount:</span>
+                                <span>₱${booking.totalAmount.toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-between mt-1">
+                                <span>Payment Status:</span>
+                                <span class="px-2 py-1 rounded text-xs ${
+                                    booking.paymentStatus === 'paid' ? 'bg-green-100 text-green-800' :
+                                    booking.paymentStatus === 'partial' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-red-100 text-red-800'
+                                }">
+                                    ${booking.paymentStatus.charAt(0).toUpperCase() + booking.paymentStatus.slice(1)}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                ${booking.specialRequests ? `
+                    <div class="mb-4">
+                        <h5 class="font-semibold text-gray-800 mb-2">Special Requests</h5>
+                        <p class="text-sm text-gray-600">${booking.specialRequests}</p>
+                    </div>
+                ` : ''}
+                
+                <div class="text-center text-xs text-gray-500 mt-6">
+                    <p>Thank you for choosing Manila Prime Staycation!</p>
+                    <p>For inquiries, contact us at primestaycation24@gmail.com</p>
+                </div>
+            `;
+            
+            document.getElementById('receiptContent').innerHTML = receiptHtml;
+            document.getElementById('bookingReceiptModal').classList.remove('hidden');
+        }
+
+        function printReceipt() {
+            const receiptContent = document.getElementById('receiptContent').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Booking Receipt</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; }
+                            .gradient-bg { background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); }
+                        </style>
+                    </head>
+                    <body>
+                        ${receiptContent}
+                    </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Booking Functions
+        function renderBookings() {
+            const bookingsList = document.getElementById('bookingsList');
+            
+            if (bookings.length === 0) {
+                bookingsList.innerHTML = '<p class="text-gray-500 text-center py-8">No bookings found</p>';
+                return;
+            }
+            
+            bookingsList.innerHTML = bookings.map(booking => {
+                const unit = units.find(u => u.id === booking.unitId);
+                const statusColors = {
+                    pending: 'bg-yellow-100 text-yellow-800',
+                    partial: 'bg-orange-100 text-orange-800',
+                    paid: 'bg-green-100 text-green-800'
+                };
+                
+                return `
+                    <div class="fb-card">
+                        <div class="fb-header">
+                            <div class="flex items-center">
+                                <div class="fb-avatar mr-3">
+                                    <span>${booking.guestFirstName.charAt(0)}${booking.guestLastName.charAt(0)}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-800">${booking.guestFirstName} ${booking.guestLastName}</h3>
+                                    <p class="text-sm text-gray-600">${unit ? unit.name : 'Unknown Unit'}</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${statusColors[booking.paymentStatus]}">
+                                ${booking.paymentStatus.charAt(0).toUpperCase() + booking.paymentStatus.slice(1)}
+                            </span>
+                        </div>
+                        
+                        <div class="fb-content">
+                            <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-3">
+                                <div>
+                                    <p><strong>Check-in:</strong> ${formatDate(booking.checkinDate)}</p>
+                                    <p><strong>Check-out:</strong> ${formatDate(booking.checkoutDate)}</p>
+                                </div>
+                                <div>
+                                    <p><strong>Guests:</strong> ${booking.adults + booking.children}</p>
+                                    <p><strong>Total:</strong> ₱${booking.totalAmount.toLocaleString()}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="fb-actions">
+                            <button onclick="showBookingReceipt(${booking.id})" class="fb-btn fb-btn-primary">
+                                Receipt
+                            </button>
+                            <button onclick="editBooking(${booking.id})" class="fb-btn fb-btn-secondary">
+                                Edit
+                            </button>
+                            <button onclick="deleteBooking(${booking.id})" class="fb-btn fb-btn-secondary">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showAddBookingModal() {
+            document.getElementById('addBookingModal').classList.remove('hidden');
+            populateBookingForm();
+        }
+
+        function populateBookingForm() {
+            const unitSelect = document.getElementById('bookingUnit');
+            unitSelect.innerHTML = '<option value="">Select Unit</option>' + 
+                units.map(unit => `<option value="${unit.id}">${unit.name} - ₱${unit.rate}/night</option>`).join('');
+            
+            // Set today's date as minimum
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkinDate').min = today;
+            document.getElementById('checkoutDate').min = today;
+        }
+
+        function calculateBookingTotal() {
+            const unitId = document.getElementById('bookingUnit').value;
+            const checkinDate = document.getElementById('checkinDate').value;
+            const checkoutDate = document.getElementById('checkoutDate').value;
+            
+            if (unitId && checkinDate && checkoutDate) {
+                const unit = units.find(u => u.id == unitId);
+                const checkin = new Date(checkinDate);
+                const checkout = new Date(checkoutDate);
+                const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+                
+                if (nights > 0) {
+                    const total = unit.rate * nights;
+                    document.getElementById('nightlyRate').value = unit.rate;
+                    document.getElementById('totalAmount').value = total;
+                }
+            }
+        }
+
+        function addBooking() {
+            const newBooking = {
+                id: Math.max(...bookings.map(b => b.id), 0) + 1,
+                guestFirstName: document.getElementById('guestFirstName').value,
+                guestLastName: document.getElementById('guestLastName').value,
+                guestPhone: document.getElementById('guestPhone').value,
+                guestEmail: document.getElementById('guestEmail').value,
+                unitId: parseInt(document.getElementById('bookingUnit').value),
+                checkinDate: document.getElementById('checkinDate').value,
+                checkoutDate: document.getElementById('checkoutDate').value,
+                adults: parseInt(document.getElementById('adults').value),
+                children: parseInt(document.getElementById('children').value),
+                nightlyRate: parseFloat(document.getElementById('nightlyRate').value),
+                totalAmount: parseFloat(document.getElementById('totalAmount').value),
+                paymentStatus: document.getElementById('paymentStatus').value,
+                specialRequests: document.getElementById('specialRequests').value,
+                createdAt: new Date().toISOString()
+            };
+            
+            bookings.push(newBooking);
+            renderBookings();
+            renderCalendar();
+            updateDashboardStats();
+            closeModal('addBookingModal');
+            document.getElementById('bookingForm').reset();
+        }
+
+        function editBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            
+            document.getElementById('guestFirstName').value = booking.guestFirstName;
+            document.getElementById('guestLastName').value = booking.guestLastName;
+            document.getElementById('guestPhone').value = booking.guestPhone;
+            document.getElementById('guestEmail').value = booking.guestEmail;
+            document.getElementById('bookingUnit').value = booking.unitId;
+            document.getElementById('checkinDate').value = booking.checkinDate;
+            document.getElementById('checkoutDate').value = booking.checkoutDate;
+            document.getElementById('adults').value = booking.adults;
+            document.getElementById('children').value = booking.children;
+            document.getElementById('nightlyRate').value = booking.nightlyRate;
+            document.getElementById('totalAmount').value = booking.totalAmount;
+            document.getElementById('paymentStatus').value = booking.paymentStatus;
+            document.getElementById('specialRequests').value = booking.specialRequests;
+            
+            // Change form to edit mode
+            const form = document.getElementById('bookingForm');
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                updateBooking(bookingId);
+            };
+            
+            document.getElementById('addBookingModal').classList.remove('hidden');
+        }
+
+        function updateBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            
+            booking.guestFirstName = document.getElementById('guestFirstName').value;
+            booking.guestLastName = document.getElementById('guestLastName').value;
+            booking.guestPhone = document.getElementById('guestPhone').value;
+            booking.guestEmail = document.getElementById('guestEmail').value;
+            booking.unitId = parseInt(document.getElementById('bookingUnit').value);
+            booking.checkinDate = document.getElementById('checkinDate').value;
+            booking.checkoutDate = document.getElementById('checkoutDate').value;
+            booking.adults = parseInt(document.getElementById('adults').value);
+            booking.children = parseInt(document.getElementById('children').value);
+            booking.nightlyRate = parseFloat(document.getElementById('nightlyRate').value);
+            booking.totalAmount = parseFloat(document.getElementById('totalAmount').value);
+            booking.paymentStatus = document.getElementById('paymentStatus').value;
+            booking.specialRequests = document.getElementById('specialRequests').value;
+            
+            renderBookings();
+            renderCalendar();
+            updateDashboardStats();
+            closeModal('addBookingModal');
+            resetBookingForm();
+        }
+
+        function deleteBooking(bookingId) {
+            if (confirm('Are you sure you want to delete this booking?')) {
+                bookings = bookings.filter(b => b.id !== bookingId);
+                renderBookings();
+                renderCalendar();
+                updateDashboardStats();
+            }
+        }
+
+        function resetBookingForm() {
+            document.getElementById('bookingForm').onsubmit = function(e) {
+                e.preventDefault();
+                addBooking();
+            };
+            document.getElementById('bookingForm').reset();
+        }
+
+        // Unit Functions
+        function renderUnits() {
+            const unitsList = document.getElementById('unitsList');
+            
+            if (units.length === 0) {
+                unitsList.innerHTML = '<p class="text-gray-500 text-center py-8">No units found</p>';
+                return;
+            }
+            
+            unitsList.innerHTML = units.map(unit => {
+                const statusColors = {
+                    available: 'bg-green-100 text-green-800',
+                    occupied: 'bg-red-100 text-red-800',
+                    maintenance: 'bg-yellow-100 text-yellow-800'
+                };
+                
+                return `
+                    <div class="prime-card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">${unit.name}</h3>
+                                <p class="text-sm text-gray-600">${unit.type} - Max ${unit.maxOccupancy} guests</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${statusColors[unit.status]}">
+                                ${unit.status.charAt(0).toUpperCase() + unit.status.slice(1)}
+                            </span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <p class="text-2xl font-bold text-prime-gold">₱${unit.rate.toLocaleString()}</p>
+                            <p class="text-sm text-gray-600">per night</p>
+                        </div>
+                        
+                        <p class="text-sm text-gray-600 mb-3">${unit.description}</p>
+                        
+                        <div class="flex space-x-2">
+                            <button onclick="editUnit(${unit.id})" class="flex-1 bg-blue-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Edit
+                            </button>
+                            <button onclick="deleteUnit(${unit.id})" class="flex-1 bg-red-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showAddUnitModal() {
+            document.getElementById('addUnitModal').classList.remove('hidden');
+        }
+
+        function addUnit() {
+            const newUnit = {
+                id: Math.max(...units.map(u => u.id), 0) + 1,
+                name: document.getElementById('unitName').value,
+                type: document.getElementById('unitType').value,
+                rate: parseInt(document.getElementById('unitRate').value),
+                maxOccupancy: parseInt(document.getElementById('maxOccupancy').value),
+                status: 'available',
+                description: document.getElementById('unitDescription').value
+            };
+            
+            units.push(newUnit);
+            renderUnits();
+            updateDashboardStats();
+            populateDropdowns();
+            closeModal('addUnitModal');
+            document.getElementById('unitForm').reset();
+        }
+
+        function editUnit(unitId) {
+            const unit = units.find(u => u.id === unitId);
+            
+            document.getElementById('unitName').value = unit.name;
+            document.getElementById('unitType').value = unit.type;
+            document.getElementById('unitRate').value = unit.rate;
+            document.getElementById('maxOccupancy').value = unit.maxOccupancy;
+            document.getElementById('unitDescription').value = unit.description;
+            
+            // Change form to edit mode
+            const form = document.getElementById('unitForm');
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                updateUnit(unitId);
+            };
+            
+            document.getElementById('addUnitModal').classList.remove('hidden');
+        }
+
+        function updateUnit(unitId) {
+            const unit = units.find(u => u.id === unitId);
+            
+            unit.name = document.getElementById('unitName').value;
+            unit.type = document.getElementById('unitType').value;
+            unit.rate = parseInt(document.getElementById('unitRate').value);
+            unit.maxOccupancy = parseInt(document.getElementById('maxOccupancy').value);
+            unit.description = document.getElementById('unitDescription').value;
+            
+            renderUnits();
+            populateDropdowns();
+            closeModal('addUnitModal');
+            resetUnitForm();
+        }
+
+        function deleteUnit(unitId) {
+            if (confirm('Are you sure you want to delete this unit?')) {
+                units = units.filter(u => u.id !== unitId);
+                renderUnits();
+                updateDashboardStats();
+                populateDropdowns();
+            }
+        }
+
+        function resetUnitForm() {
+            document.getElementById('unitForm').onsubmit = function(e) {
+                e.preventDefault();
+                addUnit();
+            };
+            document.getElementById('unitForm').reset();
+        }
+
+        // Reminder Functions
+        function renderReminders() {
+            const remindersList = document.getElementById('remindersList');
+            
+            let filteredReminders = reminders;
+            
+            if (currentReminderFilter !== 'all') {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                filteredReminders = reminders.filter(reminder => {
+                    const dueDate = new Date(reminder.dueDate);
+                    dueDate.setHours(0, 0, 0, 0);
+                    
+                    switch (currentReminderFilter) {
+                        case 'pending':
+                            return reminder.status === 'pending';
+                        case 'overdue':
+                            return reminder.status === 'pending' && dueDate < today;
+                        case 'today':
+                            return dueDate.getTime() === today.getTime();
+                        case 'completed':
+                            return reminder.status === 'completed';
+                        default:
+                            return true;
+                    }
+                });
+            }
+            
+            if (filteredReminders.length === 0) {
+                remindersList.innerHTML = '<p class="text-gray-500 text-center py-8">No reminders found</p>';
+                return;
+            }
+            
+            const categoryIcons = {
+                payment: '💰',
+                maintenance: '🔧',
+                cleaning: '🧹',
+                booking: '📅',
+                inspection: '🔍',
+                meeting: '👥',
+                other: '📝'
+            };
+            
+            remindersList.innerHTML = filteredReminders.map(reminder => {
+                const isOverdue = new Date(reminder.dueDate) < new Date() && reminder.status === 'pending';
+                const priorityClass = `priority-${reminder.priority}`;
+                
+                return `
+                    <div class="prime-card p-4 ${priorityClass}">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">${categoryIcons[reminder.category] || '📝'}</span>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">${reminder.title}</h3>
+                                    <p class="text-sm text-gray-600">${reminder.category.charAt(0).toUpperCase() + reminder.category.slice(1)}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="px-2 py-1 rounded-full text-xs font-semibold ${
+                                    reminder.priority === 'high' ? 'bg-red-100 text-red-800' :
+                                    reminder.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-green-100 text-green-800'
+                                }">
+                                    ${reminder.priority.toUpperCase()}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <p class="text-sm text-gray-600 mb-2">${reminder.description}</p>
+                            <div class="grid grid-cols-2 gap-4 text-sm text-gray-600">
+                                <div>
+                                    <p><strong>Due:</strong> ${formatDate(reminder.dueDate)} ${reminder.dueTime || ''}</p>
+                                </div>
+                                <div>
+                                    <p><strong>Status:</strong> ${reminder.status.charAt(0).toUpperCase() + reminder.status.slice(1)}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${isOverdue ? '<div class="bg-red-50 border border-red-200 rounded-lg p-2 mb-3"><p class="text-red-800 text-sm font-semibold">⚠️ OVERDUE</p></div>' : ''}
+                        
+                        <div class="flex space-x-2">
+                            ${reminder.status === 'pending' ? `
+                                <button onclick="markReminderComplete(${reminder.id})" class="flex-1 bg-green-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                    Mark Complete
+                                </button>
+                            ` : `
+                                <button onclick="markReminderPending(${reminder.id})" class="flex-1 bg-blue-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                    Mark Pending
+                                </button>
+                            `}
+                            <button onclick="deleteReminder(${reminder.id})" class="flex-1 bg-red-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showAddReminderModal() {
+            document.getElementById('addReminderModal').classList.remove('hidden');
+            
+            // Set today's date as minimum
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('reminderDate').min = today;
+            document.getElementById('reminderDate').value = today;
+        }
+
+        function addReminder() {
+            const newReminder = {
+                id: Math.max(...reminders.map(r => r.id), 0) + 1,
+                title: document.getElementById('reminderTitle').value,
+                description: document.getElementById('reminderDescription').value,
+                category: document.getElementById('reminderCategory').value,
+                priority: document.getElementById('reminderPriority').value,
+                dueDate: document.getElementById('reminderDate').value,
+                dueTime: document.getElementById('reminderTime').value,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            reminders.push(newReminder);
+            renderReminders();
+            updateNotificationBadge();
+            closeModal('addReminderModal');
+            document.getElementById('reminderForm').reset();
+        }
+
+        function markReminderComplete(reminderId) {
+            const reminder = reminders.find(r => r.id === reminderId);
+            reminder.status = 'completed';
+            renderReminders();
+            updateNotificationBadge();
+        }
+
+        function markReminderPending(reminderId) {
+            const reminder = reminders.find(r => r.id === reminderId);
+            reminder.status = 'pending';
+            renderReminders();
+            updateNotificationBadge();
+        }
+
+        function deleteReminder(reminderId) {
+            if (confirm('Are you sure you want to delete this reminder?')) {
+                reminders = reminders.filter(r => r.id !== reminderId);
+                renderReminders();
+                updateNotificationBadge();
+            }
+        }
+
+        function filterReminders(filter) {
+            currentReminderFilter = filter;
+            
+            // Update filter button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-prime-yellow', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-prime-yellow', 'text-white');
+            
+            renderReminders();
+        }
+
+        // Modal Functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Investor Functions
+        function renderInvestors() {
+            const investorsList = document.getElementById('investorsList');
+            
+            if (investors.length === 0) {
+                investorsList.innerHTML = '<p class="text-gray-500 text-center py-8">No investors found</p>';
+                return;
+            }
+            
+            investorsList.innerHTML = investors.map(investor => {
+                const currentMonth = '2024-12';
+                const monthlyProfit = 32500; // Net profit for current month
+                const investorShare = (monthlyProfit * investor.sharePercentage / 100);
+                
+                // Check if payment has been made for current month
+                const currentPayment = profitPayments.find(p => p.investorId === investor.id && p.month === currentMonth);
+                const paymentStatus = currentPayment ? 'paid' : 'pending';
+                
+                // Calculate total payments received
+                const totalPayments = profitPayments
+                    .filter(p => p.investorId === investor.id)
+                    .reduce((sum, p) => sum + p.amount, 0);
+                
+                return `
+                    <div class="prime-card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">${investor.name}</h3>
+                                <p class="text-sm text-gray-600">${investor.email}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${
+                                investor.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                            }">
+                                ${investor.status.charAt(0).toUpperCase() + investor.status.slice(1)}
+                            </span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-3">
+                            <div>
+                                <p><strong>Investment:</strong> ₱${investor.investmentAmount.toLocaleString()}</p>
+                                <p><strong>Share:</strong> ${investor.sharePercentage}%</p>
+                            </div>
+                            <div>
+                                <p><strong>Dec Share:</strong> ₱${investorShare.toLocaleString()}</p>
+                                <p><strong>Total Received:</strong> ₱${totalPayments.toLocaleString()}</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Status -->
+                        <div class="mb-3 p-2 rounded-lg ${paymentStatus === 'paid' ? 'bg-green-50 border border-green-200' : 'bg-yellow-50 border border-yellow-200'}">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium ${paymentStatus === 'paid' ? 'text-green-800' : 'text-yellow-800'}">
+                                    December 2024: ${paymentStatus === 'paid' ? '✅ Paid' : '⏳ Pending'}
+                                </span>
+                                ${paymentStatus === 'pending' ? `
+                                    <button onclick="showPayProfitModal(${investor.id})" class="text-xs bg-yellow-500 text-white px-2 py-1 rounded font-semibold">
+                                        Pay Now
+                                    </button>
+                                ` : `
+                                    <span class="text-xs text-green-600">
+                                        ${formatDate(currentPayment.paymentDate)}
+                                    </span>
+                                `}
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <button onclick="viewPaymentHistory(${investor.id})" class="flex-1 bg-blue-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                History
+                            </button>
+                            <button onclick="editInvestor(${investor.id})" class="flex-1 bg-gray-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Edit
+                            </button>
+                            <button onclick="deleteInvestor(${investor.id})" class="flex-1 bg-red-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Agent Functions
+        function renderAgents() {
+            const agentsList = document.getElementById('agentsList');
+            
+            if (agents.length === 0) {
+                agentsList.innerHTML = '<p class="text-gray-500 text-center py-8">No agents found</p>';
+                return;
+            }
+            
+            agentsList.innerHTML = agents.map(agent => {
+                return `
+                    <div class="prime-card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="font-semibold text-gray-800">${agent.name}</h3>
+                                <p class="text-sm text-gray-600">${agent.email}</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold ${
+                                agent.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                            }">
+                                ${agent.status.charAt(0).toUpperCase() + agent.status.slice(1)}
+                            </span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm text-gray-600 mb-3">
+                            <div>
+                                <p><strong>Commission Rate:</strong> ${agent.commissionRate}%</p>
+                                <p><strong>Total Bookings:</strong> ${agent.totalBookings}</p>
+                            </div>
+                            <div>
+                                <p><strong>Total Commissions:</strong> ₱${agent.totalCommissions.toLocaleString()}</p>
+                                <p><strong>Joined:</strong> ${formatDate(agent.joinDate)}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <button onclick="editAgent(${agent.id})" class="flex-1 bg-blue-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Edit
+                            </button>
+                            <button onclick="deleteAgent(${agent.id})" class="flex-1 bg-red-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Remove
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Expense Functions
+        function renderExpenses() {
+            const expensesList = document.getElementById('expensesList');
+            
+            if (expenses.length === 0) {
+                expensesList.innerHTML = '<p class="text-gray-500 text-center py-8">No expenses found</p>';
+                return;
+            }
+            
+            const categoryIcons = {
+                utilities: '⚡',
+                maintenance: '🔧',
+                cleaning: '🧹',
+                supplies: '📦',
+                insurance: '🛡️',
+                other: '💸'
+            };
+            
+            expensesList.innerHTML = expenses.map(expense => {
+                const unit = expense.unitId ? units.find(u => u.id === expense.unitId) : null;
+                
+                return `
+                    <div class="prime-card p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">${categoryIcons[expense.category] || '💸'}</span>
+                                <div>
+                                    <h3 class="font-semibold text-gray-800">${expense.title}</h3>
+                                    <p class="text-sm text-gray-600">${expense.category.charAt(0).toUpperCase() + expense.category.slice(1)}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-bold text-red-600">₱${expense.amount.toLocaleString()}</p>
+                                <span class="px-2 py-1 rounded-full text-xs font-semibold ${
+                                    expense.status === 'paid' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                                }">
+                                    ${expense.status.charAt(0).toUpperCase() + expense.status.slice(1)}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <p class="text-sm text-gray-600 mb-2">${expense.description}</p>
+                            <div class="grid grid-cols-2 gap-4 text-sm text-gray-600">
+                                <div>
+                                    <p><strong>Date:</strong> ${formatDate(expense.date)}</p>
+                                </div>
+                                <div>
+                                    <p><strong>Unit:</strong> ${unit ? unit.name : 'All Units'}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2">
+                            <button onclick="editExpense(${expense.id})" class="flex-1 bg-blue-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Edit
+                            </button>
+                            <button onclick="deleteExpense(${expense.id})" class="flex-1 bg-red-500 text-white py-2 px-3 rounded-lg text-sm font-semibold">
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Quick Actions and More Menu Functions
+        function showQuickActions() {
+            document.getElementById('quickActionsModal').classList.remove('hidden');
+        }
+
+        function showMoreMenu() {
+            document.getElementById('moreMenuModal').classList.remove('hidden');
+        }
+
+        // Investor Management Functions
+        function showAddInvestorModal() {
+            document.getElementById('addInvestorModal').classList.remove('hidden');
+            
+            // Set today's date as default join date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('investorJoinDate').value = today;
+        }
+
+        function addInvestor() {
+            const newInvestor = {
+                id: Math.max(...investors.map(i => i.id), 0) + 1,
+                name: document.getElementById('investorName').value,
+                email: document.getElementById('investorEmail').value,
+                phone: document.getElementById('investorPhone').value,
+                investmentAmount: parseFloat(document.getElementById('investorAmount').value),
+                sharePercentage: parseFloat(document.getElementById('investorShare').value),
+                joinDate: document.getElementById('investorJoinDate').value,
+                status: 'active'
+            };
+            
+            investors.push(newInvestor);
+            renderInvestors();
+            populateInvestorDropdowns();
+            closeModal('addInvestorModal');
+            document.getElementById('investorForm').reset();
+        }
+
+        function showPayProfitModal(investorId) {
+            document.getElementById('payProfitModal').classList.remove('hidden');
+            
+            // Pre-fill investor
+            document.getElementById('paymentInvestorId').value = investorId;
+            
+            // Set current month
+            const currentDate = new Date();
+            const currentMonth = currentDate.toISOString().slice(0, 7);
+            document.getElementById('paymentMonth').value = currentMonth;
+            
+            // Set today's date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('paymentDate').value = today;
+            
+            // Calculate suggested profit amount
+            const investor = investors.find(i => i.id === investorId);
+            const monthlyProfit = 32500; // Current month profit
+            const suggestedAmount = monthlyProfit * investor.sharePercentage / 100;
+            document.getElementById('profitAmount').value = suggestedAmount;
+            
+            populateInvestorDropdowns();
+        }
+
+        function recordProfitPayment() {
+            const newPayment = {
+                id: Math.max(...profitPayments.map(p => p.id), 0) + 1,
+                investorId: parseInt(document.getElementById('paymentInvestorId').value),
+                month: document.getElementById('paymentMonth').value,
+                amount: parseFloat(document.getElementById('profitAmount').value),
+                paymentDate: document.getElementById('paymentDate').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                notes: document.getElementById('paymentNotes').value,
+                status: 'paid'
+            };
+            
+            profitPayments.push(newPayment);
+            renderInvestors();
+            closeModal('payProfitModal');
+            document.getElementById('profitPaymentForm').reset();
+            
+            // Show success message
+            alert('Profit payment recorded successfully!');
+        }
+
+        function viewPaymentHistory(investorId) {
+            const investor = investors.find(i => i.id === investorId);
+            const payments = profitPayments.filter(p => p.investorId === investorId);
+            
+            let historyHtml = `
+                <div class="mb-4">
+                    <h4 class="text-lg font-bold text-gray-800">${investor.name} - Payment History</h4>
+                    <p class="text-sm text-gray-600">${investor.sharePercentage}% share holder</p>
+                </div>
+            `;
+            
+            if (payments.length === 0) {
+                historyHtml += '<p class="text-gray-500 text-center py-4">No payment history found</p>';
+            } else {
+                historyHtml += `
+                    <div class="space-y-3">
+                        ${payments.map(payment => `
+                            <div class="border border-gray-200 rounded-lg p-3">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">${formatMonth(payment.month)}</p>
+                                        <p class="text-sm text-gray-600">₱${payment.amount.toLocaleString()}</p>
+                                    </div>
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">
+                                        ${payment.status.charAt(0).toUpperCase() + payment.status.slice(1)}
+                                    </span>
+                                </div>
+                                <div class="text-xs text-gray-500">
+                                    <p><strong>Paid:</strong> ${formatDate(payment.paymentDate)}</p>
+                                    <p><strong>Method:</strong> ${payment.paymentMethod.replace('_', ' ').toUpperCase()}</p>
+                                    ${payment.notes ? `<p><strong>Notes:</strong> ${payment.notes}</p>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                const totalPaid = payments.reduce((sum, p) => sum + p.amount, 0);
+                historyHtml += `
+                    <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+                        <p class="text-center font-bold text-blue-800">
+                            Total Paid: ₱${totalPaid.toLocaleString()}
+                        </p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('monthlyReportContent').innerHTML = historyHtml;
+            document.getElementById('monthlyReportModal').classList.remove('hidden');
+        }
+
+        function generateMonthlyReport() {
+            const selectedMonth = document.getElementById('monthlyReportFilter').value;
+            const monthName = formatMonth(selectedMonth);
+            
+            let reportHtml = `
+                <div class="mb-6">
+                    <h4 class="text-xl font-bold text-gray-800 mb-2">Monthly Investor Report</h4>
+                    <p class="text-lg text-gray-600">${monthName}</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="text-center p-3 bg-green-50 rounded-lg">
+                        <p class="text-xl font-bold text-green-600">₱45,000</p>
+                        <p class="text-sm text-gray-600">Total Revenue</p>
+                    </div>
+                    <div class="text-center p-3 bg-red-50 rounded-lg">
+                        <p class="text-xl font-bold text-red-600">₱12,500</p>
+                        <p class="text-sm text-gray-600">Total Expenses</p>
+                    </div>
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <p class="text-xl font-bold text-blue-600">₱32,500</p>
+                        <p class="text-sm text-gray-600">Net Profit</p>
+                    </div>
+                    <div class="text-center p-3 bg-yellow-50 rounded-lg">
+                        <p class="text-xl font-bold text-yellow-600">₱26,000</p>
+                        <p class="text-sm text-gray-600">Profit Shared</p>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h5 class="text-lg font-bold text-gray-800 mb-3">Investor Breakdown</h5>
+                    <div class="space-y-3">
+            `;
+            
+            investors.forEach(investor => {
+                const monthlyProfit = 32500;
+                const investorShare = monthlyProfit * investor.sharePercentage / 100;
+                const payment = profitPayments.find(p => p.investorId === investor.id && p.month === selectedMonth);
+                
+                reportHtml += `
+                    <div class="border border-gray-200 rounded-lg p-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold text-gray-800">${investor.name}</p>
+                                <p class="text-sm text-gray-600">${investor.sharePercentage}% share</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-gray-800">₱${investorShare.toLocaleString()}</p>
+                                <span class="px-2 py-1 text-xs rounded-full ${
+                                    payment ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                                }">
+                                    ${payment ? 'Paid' : 'Pending'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            reportHtml += `
+                    </div>
+                </div>
+                
+                <div class="text-xs text-gray-500 text-center">
+                    <p>Report generated on ${formatDate(new Date().toISOString().split('T')[0])}</p>
+                    <p>Manila Prime Staycation - Property Management System</p>
+                </div>
+            `;
+            
+            document.getElementById('monthlyReportContent').innerHTML = reportHtml;
+            document.getElementById('monthlyReportModal').classList.remove('hidden');
+        }
+
+        function updateMonthlyReport() {
+            // Update the monthly report summary based on selected month
+            // This would typically fetch data for the selected month
+            console.log('Updating monthly report for:', document.getElementById('monthlyReportFilter').value);
+        }
+
+        function downloadReport() {
+            alert('PDF download feature coming soon! For now, you can take a screenshot of the report.');
+        }
+
+        function populateInvestorDropdowns() {
+            const investorSelect = document.getElementById('paymentInvestorId');
+            if (investorSelect) {
+                investorSelect.innerHTML = '<option value="">Select Investor</option>' + 
+                    investors.map(investor => `<option value="${investor.id}">${investor.name}</option>`).join('');
+            }
+        }
+
+        function formatMonth(monthStr) {
+            const date = new Date(monthStr + '-01');
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+        }
+
+        function showAddAgentModal() {
+            alert('Add Agent feature coming soon!');
+        }
+
+        function showAddExpenseModal() {
+            alert('Add Expense feature coming soon!');
+        }
+
+        function editInvestor(id) {
+            alert('Edit Investor feature coming soon!');
+        }
+
+        function deleteInvestor(id) {
+            if (confirm('Are you sure you want to remove this investor?')) {
+                investors = investors.filter(i => i.id !== id);
+                renderInvestors();
+                populateInvestorDropdowns();
+            }
+        }
+
+        function editAgent(id) {
+            alert('Edit Agent feature coming soon!');
+        }
+
+        function deleteAgent(id) {
+            if (confirm('Are you sure you want to remove this agent?')) {
+                agents = agents.filter(a => a.id !== id);
+                renderAgents();
+            }
+        }
+
+        function editExpense(id) {
+            alert('Edit Expense feature coming soon!');
+        }
+
+        function deleteExpense(id) {
+            if (confirm('Are you sure you want to delete this expense?')) {
+                expenses = expenses.filter(e => e.id !== id);
+                renderExpenses();
+            }
+        }
+
+        // Utility Functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function populateDropdowns() {
+            // Populate unit dropdown in booking form
+            const unitSelect = document.getElementById('bookingUnit');
+            if (unitSelect) {
+                const currentValue = unitSelect.value;
+                unitSelect.innerHTML = '<option value="">Select Unit</option>' + 
+                    units.map(unit => `<option value="${unit.id}">${unit.name} - ₱${unit.rate}/night</option>`).join('');
+                unitSelect.value = currentValue;
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'979fcc4b51a72416',t:'MTc1NzAxMzE0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<h1>Firebase Firestore Test</h1>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
